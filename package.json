@@ -20,6 +20,7 @@
   "devDependencies": {
     "@iconify-json/ep": "^1.2.4",
     "@tauri-apps/cli": "^2.13.1",
+    "@types/node": "^26.6.12",
     "@vitejs/plugin-vue": "^6.1.1",
     "@vue/test-utils": "^2.6.0",
     "jsdom": "^31.3.0",
