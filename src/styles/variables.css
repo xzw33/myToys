@@ -1,0 +1,105 @@
+:root {
+  color-scheme: light;
+
+  /* ---------- 背景与面板 ---------- */
+  --wb-bg: #eef1f7;
+  --wb-bg-glow-1: rgba(99, 102, 241, 0.14);
+  --wb-bg-glow-2: rgba(14, 165, 233, 0.10);
+  --wb-panel: #ffffff;
+  --wb-panel-translucent: rgba(255, 255, 255, 0.78);
+  --wb-sidebar: #f7f8fc;
+  --wb-surface: #f4f6fb;
+  --wb-surface-2: #e9edf5;
+
+  /* ---------- 描边 ---------- */
+  --wb-border: rgba(17, 24, 39, 0.08);
+  --wb-border-strong: rgba(17, 24, 39, 0.14);
+
+  /* ---------- 文字 ---------- */
+  --wb-text: #171b26;
+  --wb-text-2: #4b5468;
+  --wb-text-dim: #8a93a8;
+
+  /* ---------- 主题色 ---------- */
+  --wb-accent: #4f6ef7;
+  --wb-accent-2: #7b5cf5;
+  --wb-accent-hover: #3e5ceb;
+  --wb-accent-soft: rgba(79, 110, 247, 0.11);
+  --wb-accent-softer: rgba(79, 110, 247, 0.06);
+  --wb-accent-glow: rgba(79, 110, 247, 0.45);
+  --wb-gradient-primary: linear-gradient(135deg, #5b6cf9 0%, #7b5cf5 100%);
+
+  /* ---------- 语义色 ---------- */
+  --wb-danger: #e5484d;
+  --wb-danger-soft: rgba(229, 72, 77, 0.10);
+  --wb-danger-border: rgba(229, 72, 77, 0.35);
+  --wb-warn: #d98a1c;
+  --wb-warn-soft: rgba(217, 138, 28, 0.13);
+  --wb-success: #17976a;
+  --wb-success-soft: rgba(23, 151, 106, 0.12);
+  --wb-cyan: #0e9bb5;
+  --wb-cyan-soft: rgba(14, 155, 181, 0.12);
+  --wb-violet: #7c5cf0;
+  --wb-violet-soft: rgba(124, 92, 240, 0.12);
+
+  /* ---------- 阴影 ---------- */
+  --wb-shadow-xs: 0 1px 2px rgba(16, 24, 40, 0.05);
+  --wb-shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.04), 0 6px 16px -6px rgba(16, 24, 40, 0.12);
+  --wb-shadow-md: 0 2px 4px rgba(16, 24, 40, 0.04), 0 14px 32px -12px rgba(16, 24, 40, 0.2);
+  --wb-shadow-lg: 0 24px 64px -20px rgba(16, 24, 40, 0.32);
+
+  /* ---------- 尺寸 ---------- */
+  --wb-sidebar-width: 252px;
+  --wb-sidebar-collapsed: 72px;
+  --wb-drawer-width: 408px;
+  --wb-log-height: 176px;
+  --wb-row-height: 64px;
+  --wb-topbar-height: 68px;
+  --wb-font-sans: "Segoe UI Variable Text", "Segoe UI", "Microsoft YaHei UI", "PingFang SC", system-ui, -apple-system, sans-serif;
+  --wb-font-mono: "Cascadia Code", "JetBrains Mono", Consolas, "Courier New", monospace;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --wb-bg: #0b0e15;
+  --wb-bg-glow-1: rgba(99, 102, 241, 0.20);
+  --wb-bg-glow-2: rgba(14, 165, 233, 0.12);
+  --wb-panel: #151a26;
+  --wb-panel-translucent: rgba(21, 26, 38, 0.78);
+  --wb-sidebar: #10141e;
+  --wb-surface: #1b2130;
+  --wb-surface-2: #242c3e;
+
+  --wb-border: rgba(255, 255, 255, 0.07);
+  --wb-border-strong: rgba(255, 255, 255, 0.15);
+
+  --wb-text: #eef1f8;
+  --wb-text-2: #b6bfd2;
+  --wb-text-dim: #7f89a0;
+
+  --wb-accent: #7488ff;
+  --wb-accent-2: #9a7dff;
+  --wb-accent-hover: #8a9bff;
+  --wb-accent-soft: rgba(116, 136, 255, 0.16);
+  --wb-accent-softer: rgba(116, 136, 255, 0.08);
+  --wb-accent-glow: rgba(116, 136, 255, 0.4);
+  --wb-gradient-primary: linear-gradient(135deg, #6577ff 0%, #9a7dff 100%);
+
+  --wb-danger: #ff7075;
+  --wb-danger-soft: rgba(255, 112, 117, 0.14);
+  --wb-danger-border: rgba(255, 112, 117, 0.4);
+  --wb-warn: #f0b04c;
+  --wb-warn-soft: rgba(240, 176, 76, 0.15);
+  --wb-success: #3ecf8e;
+  --wb-success-soft: rgba(62, 207, 142, 0.14);
+  --wb-cyan: #38bdf8;
+  --wb-cyan-soft: rgba(56, 189, 248, 0.14);
+  --wb-violet: #a78bff;
+  --wb-violet-soft: rgba(167, 139, 255, 0.15);
+
+  --wb-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --wb-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25), 0 8px 18px -8px rgba(0, 0, 0, 0.5);
+  --wb-shadow-md: 0 2px 6px rgba(0, 0, 0, 0.3), 0 18px 40px -16px rgba(0, 0, 0, 0.65);
+  --wb-shadow-lg: 0 28px 72px -20px rgba(0, 0, 0, 0.8);
+}
