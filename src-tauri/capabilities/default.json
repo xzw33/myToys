@@ -1,11 +1,15 @@
 {
   "$schema": "../gen/schemas/desktop-schema.json",
   "identifier": "default",
-  "description": "workbench default capability",
+  "description": "myToys default capability",
   "windows": [
-    "main"
+    "main",
+    "palette",
+    "paste",
+    "picker"
   ],
   "permissions": [
-    "core:default"
+    "core:default",
+    "core:window:allow-start-dragging"
   ]
 }

@@ -1,24 +1,10 @@
 import { listen, type UnlistenFn } from "@tauri-apps/api/event";
-import type { AppConfig, HotkeyError } from "../types/workspace";
-import type { ApiError, RunAccepted, RunActionPayload, RunSummary } from "../types/runtime";
+import type { HotkeyError } from "../types/app";
 
-export const onRunStarted = (cb: (p: RunAccepted) => void): Promise<UnlistenFn> =>
-  listen<RunAccepted>("run://started", (e) => cb(e.payload));
+/** 外壳事件：热键注册中心全量错误列表（总体方案 7.2） */
+export const onAppHotkeyErrors = (cb: (p: { errors: HotkeyError[] }) => void): Promise<UnlistenFn> =>
+  listen<{ errors: HotkeyError[] }>("app://hotkey-errors", (e) => cb(e.payload));
 
-export const onRunAction = (cb: (p: RunActionPayload) => void): Promise<UnlistenFn> =>
-  listen<RunActionPayload>("run://action", (e) => cb(e.payload));
-
-export const onRunFinished = (cb: (p: RunSummary) => void): Promise<UnlistenFn> =>
-  listen<RunSummary>("run://finished", (e) => cb(e.payload));
-
-export const onRunRejected = (cb: (p: ApiError) => void): Promise<UnlistenFn> =>
-  listen<ApiError>("run://rejected", (e) => cb(e.payload));
-
-export const onConfigChanged = (cb: (p: AppConfig) => void): Promise<UnlistenFn> =>
-  listen<AppConfig>("config://changed", (e) => cb(e.payload));
-
-export const onHotkeyTriggered = (cb: (p: { workspaceId: string }) => void): Promise<UnlistenFn> =>
-  listen<{ workspaceId: string }>("hotkey://triggered", (e) => cb(e.payload));
-
-export const onHotkeyErrors = (cb: (p: { errors: HotkeyError[] }) => void): Promise<UnlistenFn> =>
-  listen<{ errors: HotkeyError[] }>("hotkey://errors", (e) => cb(e.payload));
+/** 外壳事件：托盘「设置」菜单请求打开常规设置页 */
+export const onOpenSettings = (cb: () => void): Promise<UnlistenFn> =>
+  listen<null>("app://open-settings", () => cb());

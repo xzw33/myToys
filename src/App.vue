@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
+import { computed, defineAsyncComponent, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import {
   NConfigProvider,
   NMessageProvider,
@@ -9,13 +9,21 @@ import {
   darkTheme,
   type GlobalThemeOverrides,
 } from "naive-ui";
-import WorkbenchView from "./views/WorkbenchView.vue";
-import { useWorkspaceStore } from "./stores/workspaceStore";
-import { useRuntimeStore } from "./stores/runtimeStore";
+import AppShell from "./shell/AppShell.vue";
+import { useAppStore } from "./stores/appStore";
+import { useWorkspaceStore } from "./modules/workbench/stores/workspaceStore";
+import { useRuntimeStore } from "./modules/workbench/stores/runtimeStore";
 import { message } from "./utils/feedback";
+import { WINDOW_COMPONENTS, getWindowLabel } from "./windows/registry";
 
 const ws = useWorkspaceStore();
 const rt = useRuntimeStore();
+const appStore = useAppStore();
+
+const windowLabel = getWindowLabel();
+const isMainWindow = windowLabel === "main";
+const auxLoader = WINDOW_COMPONENTS[windowLabel];
+const AuxComponent = auxLoader ? defineAsyncComponent(auxLoader) : null;
 
 const media = typeof window !== "undefined" && window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
 const systemDark = ref(media?.matches ?? false);
@@ -23,7 +31,7 @@ const onMedia = (e: MediaQueryListEvent) => {
   systemDark.value = e.matches;
 };
 
-const themeMode = computed(() => ws.settings?.theme ?? "auto");
+const themeMode = computed(() => appStore.settings?.theme ?? "auto");
 const isDark = computed(() => themeMode.value === "dark" || (themeMode.value === "auto" && systemDark.value));
 
 const FONT_SANS = '"Segoe UI Variable Text", "Segoe UI", "Microsoft YaHei UI", "PingFang SC", system-ui, sans-serif';
@@ -168,11 +176,21 @@ watch(
 
 onMounted(async () => {
   media?.addEventListener("change", onMedia);
+  appStore.bindEvents();
+  if (!appStore.loaded) {
+    try {
+      await appStore.loadAppState();
+    } catch (e) {
+      const err = e as { message?: string };
+      message.error(err?.message ?? "读取应用配置失败");
+    }
+  }
+  if (!isMainWindow) return;
   try {
     await ws.loadConfig();
   } catch (e) {
     const err = e as { message?: string };
-    message.error(err?.message ?? "读取配置失败");
+    message.error(err?.message ?? "读取工作台配置失败");
   }
   rt.bindEvents();
   await rt.restoreActiveRuns();
@@ -192,7 +210,8 @@ onBeforeUnmount(() => {
   >
     <n-message-provider>
       <n-dialog-provider>
-        <WorkbenchView />
+        <AppShell v-if="isMainWindow" />
+        <component :is="AuxComponent" v-else-if="AuxComponent" />
       </n-dialog-provider>
     </n-message-provider>
   </n-config-provider>

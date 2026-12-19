@@ -3,10 +3,10 @@ use std::collections::HashMap;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
-use workbench_lib::core::runner::{
+use mytoys_lib::modules::workbench::runner::{
     now_ms, run_sequence, ActionOutcome, ExecContext, Executor, RunEmitter, RunParams,
 };
-use workbench_lib::model::{RunAccepted, RunActionPayload, RunSummary, WorkspaceAction};
+use mytoys_lib::modules::workbench::model::{RunAccepted, RunActionPayload, RunSummary, WorkspaceAction};
 
 #[derive(Clone)]
 enum MockBehavior {
@@ -343,4 +343,12 @@ async fn running_action_delays_are_respected() {
     assert!(started.elapsed() >= Duration::from_millis(110));
     let statuses: Vec<String> = collector.actions_for("a1").iter().map(|p| p.status.clone()).collect();
     assert_eq!(statuses, vec!["waiting", "running", "success"]);
+    // 事件 payload 应携带动作名称与类型快照
+    let last = collector.actions_for("a1").pop().unwrap();
+    assert_eq!(last.action_name, "动作 a1");
+    assert_eq!(last.action_type, "url");
+    let value = serde_json::to_value(&last).unwrap();
+    assert_eq!(value["actionName"], "动作 a1");
+    assert_eq!(value["type"], "url");
+    assert!(value.get("action_name").is_none());
 }
