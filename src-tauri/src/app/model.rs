@@ -14,6 +14,7 @@ pub struct AppSettings {
     pub auto_start: bool,
     pub theme: String, // "light" | "dark" | "auto"
     pub log_retention_days: u32,
+    pub auto_check_update: bool,
     #[serde(flatten)]
     pub extra: ExtraFields,
 }
@@ -27,6 +28,7 @@ impl Default for AppSettings {
             auto_start: false,
             theme: "auto".into(),
             log_retention_days: 14,
+            auto_check_update: true,
             extra: ExtraFields::default(),
         }
     }

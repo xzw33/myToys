@@ -1,6 +1,6 @@
 [package]
 name = "mytoys"
-version = "1.0.0"
+version = "1.0.1"
 description = "myToys 桌面工具箱"
 authors = ["myToys"]
 edition = "2021"
@@ -54,3 +54,5 @@ chrono = "0.4"
 image = { version = "0.25", default-features = false, features = ["png"] }
 tracing = "0.1"
 tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+tauri-plugin-updater = "2"
+tauri-plugin-process = "2"

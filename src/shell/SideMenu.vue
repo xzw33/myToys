@@ -3,10 +3,12 @@ import { computed } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import IconSetting from "~icons/ep/setting";
 import { useAppStore } from "../stores/appStore";
+import { useUpdateStore } from "../stores/updateStore";
 
 const route = useRoute();
 const router = useRouter();
 const app = useAppStore();
+const updateStore = useUpdateStore();
 
 const modules = computed(() => app.modules);
 const isSettings = computed(() => route.path === "/settings");
@@ -61,7 +63,7 @@ function go(path: string) {
       </button>
     </nav>
 
-    <div class="side-foot">myToys v1.0.0</div>
+    <div class="side-foot">myToys v{{ updateStore.currentVersion || "1.0.0" }}</div>
   </aside>
 </template>
 

@@ -34,6 +34,7 @@ const makeSettings = (theme: AppSettings["theme"] = "auto"): AppSettings => ({
   autoStart: false,
   theme,
   logRetentionDays: 14,
+  autoCheckUpdate: true,
 });
 
 describe("appStore", () => {

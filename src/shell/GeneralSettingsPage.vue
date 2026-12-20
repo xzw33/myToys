@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from "vue";
+import { computed, onMounted, ref } from "vue";
 import {
   NButton,
   NInputNumber,
@@ -20,16 +20,53 @@ import IconFolderOpened from "~icons/ep/folder-opened";
 import IconDocument from "~icons/ep/document";
 import IconWarning from "~icons/ep/warning-filled";
 import IconInfoFilled from "~icons/ep/info-filled";
+import IconRefresh from "~icons/ep/refresh";
 import * as api from "../api/app";
 import { useAppStore } from "../stores/appStore";
+import { useUpdateStore } from "../stores/updateStore";
 import { useWorkspaceStore } from "../modules/workbench/stores/workspaceStore";
 import type { AppSettings, ImportPreview, ThemeMode } from "../types/app";
 import type { WorkbenchImportBrief } from "../modules/workbench/types/workspace";
 
 const wsStore = useWorkspaceStore();
 const appStore = useAppStore();
+const updateStore = useUpdateStore();
 const message = useMessage();
 const settings = computed<AppSettings | null>(() => appStore.settings);
+
+onMounted(() => {
+  void updateStore.initVersion();
+});
+
+const updateBusy = computed(
+  () =>
+    updateStore.phase === "checking" ||
+    updateStore.phase === "downloading" ||
+    updateStore.phase === "installing",
+);
+
+const updateStatusText = computed(() => {
+  switch (updateStore.phase) {
+    case "checking":
+      return "正在检查更新…";
+    case "available":
+      return updateStore.info
+        ? `发现新版本 v${updateStore.info.version}（当前 v${updateStore.info.currentVersion}）`
+        : "发现新版本";
+    case "downloading":
+      return updateStore.progress === null
+        ? "正在下载更新…"
+        : `正在下载更新 ${updateStore.progress}%`;
+    case "installing":
+      return "下载完成，正在启动安装程序…";
+    case "upToDate":
+      return "当前已是最新版本";
+    case "error":
+      return `更新失败：${updateStore.error}`;
+    default:
+      return "尚未检查更新";
+  }
+});
 
 async function patch(part: Partial<AppSettings>) {
   const cur = appStore.settings;
@@ -241,12 +278,56 @@ function scriptNamesOf(names?: string[]): string {
           </div>
         </section>
 
+        <section class="card">
+          <h2 class="card-title"><IconRefresh /> 更新</h2>
+          <div class="row">
+            <div class="row-text">
+              <div class="row-label">启动时自动检查更新</div>
+              <div class="row-desc">开启后启动应用会在后台检查新版本并提示；关闭后仅在这里手动检查与管理更新节奏</div>
+            </div>
+            <n-switch
+              :value="settings.autoCheckUpdate"
+              :focusable="false"
+              @update:value="(v: boolean) => patch({ autoCheckUpdate: v })"
+            />
+          </div>
+          <div class="row">
+            <div class="row-text">
+              <div class="row-label">版本与更新状态</div>
+              <div class="row-desc">{{ updateStatusText }}</div>
+            </div>
+            <div class="btn-row">
+              <n-button
+                v-if="updateStore.info && !updateBusy"
+                size="small"
+                secondary
+                :focusable="false"
+                @click="updateStore.showUpdateModal()"
+              >
+                查看更新
+              </n-button>
+              <n-button
+                size="small"
+                :loading="updateStore.phase === 'checking'"
+                :disabled="updateBusy"
+                :focusable="false"
+                @click="updateStore.checkForUpdate({ showModal: true })"
+              >
+                <template #icon><IconRefresh /></template>
+                检查更新
+              </n-button>
+            </div>
+          </div>
+        </section>
+
         <section class="card about-card">
           <div class="about-row">
             <div class="brand-mark">T</div>
             <div>
               <div class="row-label">myToys 桌面工具箱</div>
-              <div class="row-desc">版本 1.0.0 · 工作台（Workspaces）等工具统一管理</div>
+              <div class="row-desc">
+                版本 {{ updateStore.currentVersion || "1.0.0" }} · 工作台（Workspaces）等工具统一管理
+              </div>
             </div>
           </div>
         </section>

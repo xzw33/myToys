@@ -1,7 +1,7 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "myToys",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "identifier": "com.mytoys.app",
   "build": {
     "frontendDist": "../dist",
@@ -39,6 +39,23 @@
       "icons/128x128@2x.png",
       "icons/icon.icns",
       "icons/icon.ico"
-    ]
+    ],
+    "createUpdaterArtifacts": true,
+    "windows": {
+      "nsis": {
+        "installMode": "currentUser"
+      }
+    }
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDg5NzI1QzRCMDlBQzEzNjEKUldSaEU2d0pTMXh5aWFHZ0ZweERsa0tZYmlpQU44cWVmRTliMTI0YjRaOUxtSTB1MHczcHJWcGcK",
+      "endpoints": [
+        "https://github.com/xzw33/myToys/releases/latest/download/latest.json"
+      ],
+      "windows": {
+        "installMode": "passive"
+      }
+    }
   }
 }

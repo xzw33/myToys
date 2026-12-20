@@ -3,21 +3,33 @@ import { computed, onBeforeUnmount, onMounted } from "vue";
 import { NAlert } from "naive-ui";
 import { useRouter } from "vue-router";
 import SideMenu from "./SideMenu.vue";
+import UpdateModal from "../components/UpdateModal.vue";
 import { useAppStore } from "../stores/appStore";
+import { useUpdateStore } from "../stores/updateStore";
 import { onOpenSettings } from "../api/events";
 
 const appStore = useAppStore();
+const updateStore = useUpdateStore();
 const router = useRouter();
 let unlistenOpenSettings: (() => void) | null = null;
+let autoCheckTimer: number | null = null;
 
 onMounted(async () => {
+  void updateStore.initVersion();
   unlistenOpenSettings = await onOpenSettings(() => {
     if (router.currentRoute.value.path !== "/settings") void router.push("/settings");
   });
+  if (!import.meta.env.DEV && appStore.settings?.autoCheckUpdate !== false) {
+    autoCheckTimer = window.setTimeout(() => {
+      autoCheckTimer = null;
+      void updateStore.checkForUpdate({ silent: true, showModal: true });
+    }, 3000);
+  }
 });
 
 onBeforeUnmount(() => {
   if (unlistenOpenSettings) unlistenOpenSettings();
+  if (autoCheckTimer !== null) window.clearTimeout(autoCheckTimer);
 });
 
 const appResetText = computed(() => {
@@ -50,6 +62,7 @@ const appResetText = computed(() => {
         </keep-alive>
       </router-view>
     </main>
+    <UpdateModal />
   </div>
 </template>
 

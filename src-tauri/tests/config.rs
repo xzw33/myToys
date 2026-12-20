@@ -78,6 +78,7 @@ fn first_run_writes_default_configs() {
     assert!(app.config.last_module.is_none());
     assert!(app.config.settings.close_to_tray);
     assert_eq!(app.config.settings.log_retention_days, 14);
+    assert!(app.config.settings.auto_check_update);
 
     let app_file = app_config::config_file(dir.path());
     assert!(app_file.exists());

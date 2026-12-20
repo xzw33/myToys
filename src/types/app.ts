@@ -8,6 +8,7 @@ export interface AppSettings {
   autoStart: boolean;
   theme: ThemeMode;
   logRetentionDays: number;
+  autoCheckUpdate: boolean;
 }
 
 /** 应用配置文件 config.json 的结构 */
